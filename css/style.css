@@ -1,0 +1,689 @@
+/* =========================================================
+   SERIALHUB - FOGLIO DI STILE ESTERNO
+   Usato da tutte le pagine del sito
+   ========================================================= */
+
+/* ---------- VARIABILI (colori del logo) ---------- */
+:root {
+    color-scheme: dark;
+    --verde: #22e55a;
+    --verde-scuro: #14a83e;
+    --nero: #0a0a0a;
+    --grigio-scuro: #161616;
+    --grigio: #242424;
+    --testo: #f2f2f2;
+    --testo-secondario: #b5b5b5;
+    --raggio: 0.75rem;
+    --ombra: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.6);
+    --bagliore: 0 0 1rem rgba(34, 229, 90, 0.45);
+}
+
+/* ---------- RESET DI BASE (box model) ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--testo);
+    background-color: var(--nero);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 2.4rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: var(--verde);
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+/* Link generici */
+a {
+    color: var(--verde);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover,
+a:focus {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Link verso siti esterni: piccola freccia dopo il testo */
+a[target="_blank"]::after {
+    content: " \2197";
+    font-size: 0.8em;
+}
+
+/* =========================================================
+   HEADER E MENU DI NAVIGAZIONE (uguali in tutte le pagine)
+   ========================================================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 5%;
+    background-color: rgba(10, 10, 10, 0.95);
+    border-bottom: 2px solid var(--verde);
+}
+
+.marchio {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.marchio:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.marchio img {
+    width: 3rem;
+    height: 3rem;
+}
+
+.marchio strong {
+    color: var(--verde);
+}
+
+/* Il logo tondo ha i bordi bianchi: lo ritaglio a cerchio */
+.logo-tondo {
+    clip-path: circle(45%);
+}
+
+.menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    color: var(--testo);
+    border: 1px solid transparent;
+    border-radius: 2rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.menu a:hover,
+.menu a:focus {
+    border-color: var(--verde);
+    color: var(--verde);
+    text-decoration: none;
+}
+
+/* Voce della pagina in cui ci si trova */
+.menu a[aria-current="page"] {
+    background-color: var(--verde);
+    color: var(--nero);
+    font-weight: 600;
+}
+
+/* =========================================================
+   FOOTER (uguale in tutte le pagine)
+   ========================================================= */
+.footer {
+    margin-top: 3rem;
+    padding: 2rem 5%;
+    text-align: center;
+    color: var(--testo-secondario);
+    font-size: 0.9rem;
+    background-color: var(--grigio-scuro);
+    border-top: 2px solid var(--verde);
+}
+
+.footer p {
+    margin: 0.3rem 0;
+}
+
+/* =========================================================
+   PULSANTI
+   ========================================================= */
+.pulsante {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    color: var(--nero);
+    background-color: var(--verde);
+    border: 2px solid var(--verde);
+    border-radius: 2rem;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pulsante:hover,
+.pulsante:focus {
+    color: var(--verde);
+    background-color: transparent;
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: var(--bagliore);
+}
+
+/* =========================================================
+   PAGINA INDEX - COPERTINA A TUTTO SCHERMO
+   ========================================================= */
+.copertina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: #000000;
+}
+
+.copertina img {
+    width: 90%;
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+.copertina p {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    color: var(--verde);
+    animation: pulsa 2s ease-in-out infinite;
+}
+
+/* ANIMAZIONE: la scritta "Clicca per entrare" pulsa */
+@keyframes pulsa {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(1.08);
+    }
+}
+
+/* =========================================================
+   PAGINA INDEX - HOME (impaginata con FLEXBOX)
+   ========================================================= */
+.home {
+    display: flex;
+    gap: 2rem;
+    width: 90%;
+    max-width: 75rem;
+    margin: 2rem auto;
+    scroll-margin-top: 5rem;
+}
+
+.sidebar {
+    flex: 0 0 16rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    background-color: var(--grigio-scuro);
+    border: 1px solid var(--grigio);
+    border-radius: var(--raggio);
+}
+
+.sidebar > img {
+    width: 10rem;
+    filter: drop-shadow(var(--bagliore));
+}
+
+.sidebar nav {
+    width: 100%;
+}
+
+.sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar .pulsante {
+    width: 100%;
+}
+
+.contenuto-home {
+    flex: 1;
+}
+
+.contenuto-home > p {
+    font-size: 1.15rem;
+    color: var(--testo-secondario);
+}
+
+/* Riquadri delle serie in evidenza */
+.evidenza {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.evidenza article {
+    flex: 1 1 12rem;
+    overflow: hidden;
+    background-color: var(--grigio-scuro);
+    border-radius: var(--raggio);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evidenza article:hover {
+    transform: scale(1.04);
+    box-shadow: var(--bagliore);
+}
+
+.evidenza img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.evidenza h3 {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    font-size: 1.05rem;
+}
+
+/* =========================================================
+   PAGINA SERIE TV (Bootstrap): personalizzazione del carousel
+   ========================================================= */
+.carosello {
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: var(--bagliore);
+    border-radius: 1rem;
+}
+
+.carosello img {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+/* =========================================================
+   PAGINE DELLE SERIE (impaginate con GRID)
+   ========================================================= */
+.dettaglio-serie {
+    display: grid;
+    grid-template-columns: minmax(14rem, 22rem) 1fr;
+    grid-template-areas:
+        "locandina scheda"
+        "contenuto contenuto";
+    gap: 2.5rem;
+    width: 90%;
+    max-width: 75rem;
+    margin: 2rem auto;
+}
+
+.locandina {
+    grid-area: locandina;
+    margin: 0;
+}
+
+.locandina img {
+    width: 100%;
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+.scheda {
+    grid-area: scheda;
+}
+
+.contenuto-serie {
+    grid-area: contenuto;
+}
+
+/* Etichetta del genere sopra al titolo */
+.genere {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.85rem;
+    color: var(--nero);
+    background-color: var(--verde);
+    border-radius: 1rem;
+}
+
+/* Elenco non ordinato delle informazioni */
+.info-serie {
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.info-serie li {
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    border-bottom: 1px solid var(--grigio);
+    position: relative;
+}
+
+.info-serie li::before {
+    content: "\25B6";
+    position: absolute;
+    left: 0;
+    color: var(--verde);
+    font-size: 0.8rem;
+    top: 0.75rem;
+}
+
+.info-serie strong {
+    color: #ffffff;
+}
+
+/* Indice dei segnalibri interni */
+.indice ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-left: 1.2rem;
+}
+
+/* Sezioni della pagina della serie */
+.contenuto-serie section {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: var(--grigio-scuro);
+    border-left: 4px solid var(--verde);
+    border-radius: var(--raggio);
+    scroll-margin-top: 6rem;
+}
+
+.contenuto-serie p {
+    max-width: 70ch;
+}
+
+/* Elenco ordinato delle stagioni */
+.stagioni {
+    counter-reset: stagione;
+    padding: 0;
+    list-style: none;
+}
+
+.stagioni li {
+    counter-increment: stagione;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 1rem;
+    background-color: var(--grigio);
+    border-radius: 0.5rem;
+}
+
+.stagioni li::before {
+    content: counter(stagione) ".";
+    display: inline-block;
+    width: 2rem;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+/* =========================================================
+   TABELLA DEL CAST
+   ========================================================= */
+.tabella-contenitore {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+}
+
+caption {
+    caption-side: bottom;
+    padding-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--testo-secondario);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--grigio);
+}
+
+thead th {
+    color: var(--nero);
+    background-color: var(--verde);
+}
+
+thead th:first-child {
+    border-top-left-radius: 0.5rem;
+}
+
+thead th:last-child {
+    border-top-right-radius: 0.5rem;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--grigio);
+}
+
+tbody tr:hover {
+    background-color: rgba(34, 229, 90, 0.15);
+}
+
+/* =========================================================
+   MAPPA (contenuto multimediale)
+   ========================================================= */
+.mappa iframe {
+    width: 100%;
+    height: 22rem;
+    border: 0;
+    border-radius: var(--raggio);
+}
+
+/* =========================================================
+   TESTO LUNGO (approfondimento da oltre 1000 parole)
+   Pensato per non essere un "muro di testo"
+   ========================================================= */
+.approfondimento h3 {
+    margin-top: 2.2rem;
+    padding-bottom: 0.3rem;
+    color: #ffffff;
+    border-bottom: 1px solid var(--verde-scuro);
+    max-width: 70ch;
+}
+
+.approfondimento p {
+    margin: 0 0 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #dddddd;
+}
+
+/* Capolettera sul primo paragrafo */
+.approfondimento > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.2rem 0.6rem 0 0;
+    font-size: 3.6rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.approfondimento blockquote {
+    max-width: 60ch;
+    margin: 2rem auto;
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #ffffff;
+    border-left: 4px solid var(--verde);
+    background-color: var(--grigio);
+    border-radius: 0 var(--raggio) var(--raggio) 0;
+}
+
+.approfondimento mark {
+    padding: 0 0.2rem;
+    color: var(--nero);
+    background-color: var(--verde);
+}
+
+.torna-su {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   PAGINA PROFILO
+   ========================================================= */
+.profilo {
+    width: 90%;
+    max-width: 60rem;
+    margin: 2rem auto;
+}
+
+/* Elemento con IMMAGINE DI SFONDO, BORDI ARROTONDATI e OMBREGGIATURA */
+.copertina-profilo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 16rem;
+    padding: 2rem;
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.3)),
+        url("../img/serietv/breaking-bad.jpg");
+    background-size: cover;
+    background-position: center 30%;
+    border-radius: 1.5rem;
+    box-shadow: 0 0.8rem 2rem rgba(34, 229, 90, 0.25);
+}
+
+.copertina-profilo img {
+    width: 8rem;
+    height: 8rem;
+}
+
+.copertina-profilo h1 {
+    margin-bottom: 0.3rem;
+}
+
+.statistiche {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.statistiche div {
+    padding: 1.2rem;
+    text-align: center;
+    background-color: var(--grigio-scuro);
+    border: 1px solid var(--grigio);
+    border-radius: var(--raggio);
+}
+
+.statistiche strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--verde);
+}
+
+.preferite li {
+    margin-bottom: 0.4rem;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - MEDIA QUERY
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .dettaglio-serie {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "locandina"
+            "scheda"
+            "contenuto";
+    }
+
+    .locandina {
+        max-width: 20rem;
+        margin: 0 auto;
+    }
+}
+
+/* Smartphone */
+@media (max-width: 700px) {
+    .header {
+        position: static;
+        flex-direction: column;
+    }
+
+    .menu ul {
+        justify-content: center;
+    }
+
+    .home {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex-basis: auto;
+    }
+
+    .contenuto-serie section {
+        padding: 1.2rem;
+    }
+
+    .copertina-profilo {
+        flex-direction: column;
+        text-align: center;
+    }
+}

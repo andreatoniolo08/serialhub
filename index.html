@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- PAGINA 1 - HOME PRINCIPALE DI SERIALHUB -->
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SerialHub: la piattaforma dedicata alle serie TV. Schede, trame, cast e curiosità delle serie più amate.">
+    <meta name="keywords" content="serie tv, streaming, Breaking Bad, La Casa di Carta, Prison Break, trama, cast">
+    <meta name="author" content="Nome Cognome">
+    <title>SerialHub | Home</title>
+    <!-- Icona nella scheda del browser -->
+    <link rel="icon" type="image/png" href="img/loghi/logo-tondo.png">
+    <!-- Font importato da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Foglio di stile ESTERNO -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- COPERTINA INIZIALE A TUTTO SCHERMO -->
+    <section class="copertina" aria-label="Copertina">
+        <!-- Cliccando sull'immagine si scende alla Home (segnalibro #home) -->
+        <a href="#home">
+            <img src="img/loghi/logo-scritta.png"
+                alt="Logo SerialHub: clicca per entrare"
+                title="Entra in SerialHub"
+                width="1774" height="887">
+        </a>
+        <p>Clicca per entrare</p>
+    </section>
+
+    <!-- HEADER CON MENU DI NAVIGAZIONE -->
+    <header class="header">
+        <a href="index.html" class="marchio">
+            <img src="img/loghi/logo-tondo.png" alt="Logo SerialHub" title="SerialHub"
+                width="1254" height="1254" class="logo-tondo">
+            <span>Serial<strong>Hub</strong></span>
+        </a>
+        <nav class="menu" aria-label="Menu principale">
+            <ul>
+                <li><a href="index.html" aria-current="page">🏠 Home</a></li>
+                <li><a href="pagine/serietv.html">Serie TV</a></li>
+                <li><a href="pagine/profilo.html">Profilo</a></li>
+                <li><a href="pagine/impostazioni.html">Impostazioni</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SEZIONE HOME (impaginata con Flexbox) -->
+    <div id="home" class="home">
+        <!-- MENU LATERALE -->
+        <aside class="sidebar">
+            <img src="img/loghi/logo-tondo.png" alt="Logo SerialHub" title="SerialHub"
+                width="1254" height="1254" class="logo-tondo">
+            <nav aria-label="Menu laterale">
+                <ul>
+                    <li><a href="pagine/serietv.html" class="pulsante">Vai alle serie</a></li>
+                    <li><a href="pagine/profilo.html" class="pulsante">Profilo</a></li>
+                    <li><a href="pagine/impostazioni.html" class="pulsante">Impostazioni</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- CONTENUTO PRINCIPALE DELLA HOME -->
+        <main class="contenuto-home">
+            <h1>Benvenuto su SerialHub</h1>
+            <p>
+                Il tuo intrattenimento, tutto in un unico posto. Scopri trame, cast,
+                curiosità e luoghi delle serie TV che hanno fatto la storia.
+            </p>
+
+            <!-- SERIE IN EVIDENZA -->
+            <section aria-labelledby="titolo-evidenza">
+                <h2 id="titolo-evidenza">In evidenza</h2>
+                <div class="evidenza">
+                    <article>
+                        <a href="pagine/breaking-bad.html">
+                            <img src="img/serietv/breaking-bad.jpg" alt="Locandina di Breaking Bad"
+                                title="Breaking Bad" width="1000" height="1500" loading="lazy">
+                            <h3>Breaking Bad</h3>
+                        </a>
+                    </article>
+                    <article>
+                        <a href="pagine/la-casa-di-carta.html">
+                            <img src="img/serietv/la-casa-di-carta.jpg" alt="Locandina di La Casa di Carta"
+                                title="La Casa di Carta" width="420" height="622" loading="lazy">
+                            <h3>La Casa di Carta</h3>
+                        </a>
+                    </article>
+                    <article>
+                        <a href="pagine/prison-break.html">
+                            <img src="img/serietv/prison-break.jpg" alt="Locandina di Prison Break"
+                                title="Prison Break" width="468" height="656" loading="lazy">
+                            <h3>Prison Break</h3>
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 SerialHub &middot; Progetto scolastico di HTML e CSS</p>
+        <p>Informazioni sulle serie tratte da <a href="https://it.wikipedia.org/wiki/Serie_televisiva" target="_blank" rel="noopener">Wikipedia</a></p>
+    </footer>
+</body>
+
+</html>

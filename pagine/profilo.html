@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- PAGINA 6 - PROFILO DELL'UTENTE -->
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Il tuo profilo SerialHub: statistiche, serie preferite e attività recenti.">
+    <meta name="keywords" content="SerialHub, profilo, serie preferite, statistiche">
+    <meta name="author" content="Nome Cognome">
+    <title>SerialHub | Profilo</title>
+    <link rel="icon" type="image/png" href="../img/loghi/logo-tondo.png">
+    <!-- Font importato da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Foglio di stile esterno -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- HEADER CON MENU DI NAVIGAZIONE -->
+    <header class="header">
+        <a href="../index.html" class="marchio">
+            <img src="../img/loghi/logo-tondo.png" alt="Logo SerialHub" title="SerialHub"
+                width="1254" height="1254" class="logo-tondo">
+            <span>Serial<strong>Hub</strong></span>
+        </a>
+        <nav class="menu" aria-label="Menu principale">
+            <ul>
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="serietv.html">Serie TV</a></li>
+                <li><a href="profilo.html" aria-current="page">Profilo</a></li>
+                <li><a href="impostazioni.html">Impostazioni</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="profilo">
+        <!-- COPERTINA DEL PROFILO: immagine di sfondo, bordi arrotondati, ombra -->
+        <section class="copertina-profilo" aria-label="Dati del profilo">
+            <img src="../img/loghi/logo-tondo.png" alt="Immagine del profilo" title="Il tuo avatar"
+                width="1254" height="1254" class="logo-tondo">
+            <div>
+                <h1>Il mio profilo</h1>
+                <p>Utente SerialHub dal 2026 &middot; Piano <strong>Premium</strong></p>
+                <a href="impostazioni.html" class="pulsante">Modifica profilo</a>
+            </div>
+        </section>
+
+        <!-- STATISTICHE (impaginate con Grid) -->
+        <section aria-labelledby="titolo-statistiche">
+            <h2 id="titolo-statistiche">Le mie statistiche</h2>
+            <div class="statistiche">
+                <div><strong>3</strong> serie seguite</div>
+                <div><strong>152</strong> episodi visti</div>
+                <div><strong>118</strong> ore di visione</div>
+                <div><strong>12</strong> recensioni</div>
+            </div>
+        </section>
+
+        <!-- CLASSIFICA PERSONALE: elenco ordinato -->
+        <section aria-labelledby="titolo-preferite">
+            <h2 id="titolo-preferite">La mia classifica</h2>
+            <ol class="stagioni">
+                <li><a href="breaking-bad.html">Breaking Bad</a></li>
+                <li><a href="la-casa-di-carta.html">La Casa di Carta</a></li>
+                <li><a href="prison-break.html">Prison Break</a></li>
+            </ol>
+        </section>
+
+        <!-- ATTIVITÀ RECENTI: elenco non ordinato -->
+        <section aria-labelledby="titolo-attivita">
+            <h2 id="titolo-attivita">Attività recenti</h2>
+            <ul class="info-serie">
+                <li>Hai completato la <strong>stagione 5</strong> di Breaking Bad</li>
+                <li>Hai aggiunto <strong>La Casa di Carta</strong> ai preferiti</li>
+                <li>Hai iniziato a guardare <strong>Prison Break</strong></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 SerialHub &middot; Progetto scolastico di HTML e CSS</p>
+        <p>Informazioni sulle serie tratte da <a href="https://it.wikipedia.org/wiki/Serie_televisiva" target="_blank" rel="noopener">Wikipedia</a></p>
+    </footer>
+</body>
+
+</html>

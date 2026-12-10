@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!-- PAGINA 7 - IMPOSTAZIONI (contiene il modulo e il CSS INTERNO) -->
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Impostazioni dell'account SerialHub: dati personali, lingua, qualità video e notifiche.">
+    <meta name="keywords" content="SerialHub, impostazioni, account, preferenze">
+    <meta name="author" content="Nome Cognome">
+    <title>SerialHub | Impostazioni</title>
+    <link rel="icon" type="image/png" href="../img/loghi/logo-tondo.png">
+    <!-- Font importato da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Foglio di stile esterno (header, footer, pulsanti) -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- CSS INTERNO: stile del modulo, usato solo in questa pagina -->
+    <style>
+        .impostazioni {
+            width: 90%;
+            max-width: 45rem;
+            margin: 2rem auto;
+        }
+
+        .impostazioni > p {
+            color: var(--testo-secondario);
+        }
+
+        form {
+            padding: 2rem;
+            background-color: var(--grigio-scuro);
+            border: 1px solid var(--grigio);
+            border-radius: var(--raggio);
+            box-shadow: var(--ombra);
+        }
+
+        fieldset {
+            margin: 0 0 2rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid var(--verde-scuro);
+            border-radius: var(--raggio);
+        }
+
+        legend {
+            padding: 0 0.6rem;
+            font-weight: 700;
+            color: var(--verde);
+        }
+
+        /* Ogni campo occupa una riga */
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        /* Selettori di attributo per i diversi tipi di campo */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--testo);
+            background-color: var(--nero);
+            border: 2px solid var(--grigio);
+            border-radius: 0.5rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--verde);
+            box-shadow: var(--bagliore);
+        }
+
+        /* Campo compilato in modo non valido (dopo che l'utente ci ha scritto) */
+        input:user-invalid {
+            border-color: #ff5a5a;
+        }
+
+        textarea {
+            min-height: 7rem;
+            resize: vertical;
+        }
+
+        input[type="range"],
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: var(--verde);
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        /* Gruppi di scelte (radio e checkbox) */
+        .scelte {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.5rem;
+        }
+
+        .scelte label {
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .suggerimento {
+            font-size: 0.85rem;
+            color: var(--testo-secondario);
+        }
+
+        /* Pulsanti di invio e annullamento */
+        .azioni {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button[type="reset"] {
+            color: var(--testo);
+            background-color: transparent;
+            border-color: var(--testo-secondario);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER CON MENU DI NAVIGAZIONE -->
+    <header class="header">
+        <a href="../index.html" class="marchio">
+            <img src="../img/loghi/logo-tondo.png" alt="Logo SerialHub" title="SerialHub"
+                width="1254" height="1254" class="logo-tondo">
+            <span>Serial<strong>Hub</strong></span>
+        </a>
+        <nav class="menu" aria-label="Menu principale">
+            <ul>
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="serietv.html">Serie TV</a></li>
+                <li><a href="profilo.html">Profilo</a></li>
+                <li><a href="impostazioni.html" aria-current="page">Impostazioni</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="impostazioni">
+        <h1>Impostazioni</h1>
+        <p>Modifica i dati del tuo account e personalizza la tua esperienza su SerialHub.</p>
+
+        <!-- MODULO -->
+        <form action="#" method="post">
+
+            <!-- DATI DELL'ACCOUNT -->
+            <fieldset>
+                <legend>Dati dell'account</legend>
+
+                <div class="campo">
+                    <label for="nome">Nome utente</label>
+                    <input type="text" id="nome" name="nome" placeholder="Es. walter_white" required
+                        minlength="3" maxlength="20">
+                </div>
+
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nome@esempio.it" required>
+                </div>
+
+                <div class="campo">
+                    <label for="password">Nuova password</label>
+                    <input type="password" id="password" name="password" minlength="8">
+                    <span class="suggerimento">Almeno 8 caratteri.</span>
+                </div>
+
+                <div class="campo">
+                    <label for="nascita">Data di nascita</label>
+                    <input type="date" id="nascita" name="nascita">
+                </div>
+            </fieldset>
+
+            <!-- PREFERENZE DI VISIONE -->
+            <fieldset>
+                <legend>Preferenze di visione</legend>
+
+                <div class="campo">
+                    <label for="lingua">Lingua dell'audio</label>
+                    <select id="lingua" name="lingua">
+                        <option value="it" selected>Italiano</option>
+                        <option value="en">Inglese</option>
+                        <option value="es">Spagnolo</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <span id="etichetta-qualita"><strong>Qualità video</strong></span>
+                    <div class="scelte" role="radiogroup" aria-labelledby="etichetta-qualita">
+                        <label><input type="radio" name="qualita" value="sd"> SD</label>
+                        <label><input type="radio" name="qualita" value="hd" checked> HD</label>
+                        <label><input type="radio" name="qualita" value="4k"> 4K</label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="volume">Volume predefinito</label>
+                    <input type="range" id="volume" name="volume" min="0" max="100" value="70">
+                </div>
+
+                <div class="campo">
+                    <span id="etichetta-generi"><strong>Generi preferiti</strong></span>
+                    <div class="scelte" role="group" aria-labelledby="etichetta-generi">
+                        <label><input type="checkbox" name="generi" value="crime" checked> Crime</label>
+                        <label><input type="checkbox" name="generi" value="thriller"> Thriller</label>
+                        <label><input type="checkbox" name="generi" value="azione"> Azione</label>
+                        <label><input type="checkbox" name="generi" value="commedia"> Commedia</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ALTRO -->
+            <fieldset>
+                <legend>Altro</legend>
+
+                <div class="campo">
+                    <label for="bio">Descrizione del profilo</label>
+                    <textarea id="bio" name="bio" placeholder="Raccontaci quali serie ami..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label><input type="checkbox" name="newsletter" value="si"> Voglio ricevere la newsletter con le nuove uscite</label>
+                </div>
+            </fieldset>
+
+            <div class="azioni">
+                <button type="submit" class="pulsante">Salva modifiche</button>
+                <button type="reset" class="pulsante">Annulla</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 SerialHub &middot; Progetto scolastico di HTML e CSS</p>
+        <p>Informazioni sulle serie tratte da <a href="https://it.wikipedia.org/wiki/Serie_televisiva" target="_blank" rel="noopener">Wikipedia</a></p>
+    </footer>
+</body>
+
+</html>
